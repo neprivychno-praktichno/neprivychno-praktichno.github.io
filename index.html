@@ -212,15 +212,13 @@ chips('who',WHO,'who');
 const pic=g=>g.i?`<div class="ph"><img src="img/${esc(g.i)}" alt="${esc(g.n)}" loading="lazy"></div>`:`<div class="ph note"><span>${esc(g.n)}</span></div>`;
 function idea(g,k){return `<article class="card">
  <div class="meta"><span>( ${pad(k+1)} )</span><span class="tag">идея</span></div>
- ${pic(g)}${g.i?`<h3>${esc(g.n)}</h3>`:''}<p class="d">${esc(g.d)}</p>
- <div class="bot">${esc(g.pl)}</div></article>`}
+ ${pic(g)}${g.i?`<h3>${esc(g.n)}</h3>`:''}<p class="d">${esc(g.d)}</p></article>`}
 function diy(g,k){return `<article class="card mk">
  <div class="meta"><span>( ${pad(k+1)} )</span><span class="tag">своими руками</span></div>
  <div class="wbox">${pic(g)}<div class="wtxt">
   <h3>${esc(g.n)}</h3><p class="d">${esc(g.d)}</p>
   <div class="lbl2">как</div><ol class="steps">${g.steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>
-  <div class="lbl2">что нужно</div><ul class="need">${g.need.map(([x,c])=>`<li><span>${esc(x)}</span>${c?`<b>${esc(c)}</b>`:''}</li>`).join('')}</ul>
-  <div class="bot">${esc(g.total)}</div></div></div></article>`}
+  <div class="lbl2">что нужно</div><ul class="need">${g.need.map(([x,c])=>`<li><span>${esc(x)}</span>${c?`<b>${esc(c)}</b>`:''}</li>`).join('')}</ul></div></div></article>`}
 const moreCard=`<a class="card more" href="#ruki"><b>Сделать <em>самой</em>: ${DIY.length} ${pl(DIY.length,'идея','идеи','идей')}</b><span>Шаги и что купить →</span></a>`;
 function render(){
  document.querySelectorAll('[data-page]').forEach(e=>e.hidden=e.dataset.page!==st.tab);
