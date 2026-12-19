@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Непривычно практично: чем порадовать близких</title>
+<meta name="description" content="Идеи, чем порадовать близких, и простые мастер-классы на один вечер. Собираю то, что сама бы подарила и сделала.">
+<meta property="og:title" content="Непривычно практично">
+<meta property="og:description" content="Идеи, чем порадовать близких, и простые мастер-классы на один вечер.">
+<meta property="og:image" content="img/hero-4.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/inter-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/inter-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD,U+20B8}
+:root{color-scheme:light;--bg:#ECE8E5;--ink:#0B0B0B;--mute:#6E6964;--line:#CFC8C2;--acc:#7A1E24;--note:#E3DED9}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+/* шапка */
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0}
+.logo{font-weight:800;font-size:15px;letter-spacing:.01em;text-transform:uppercase;text-decoration:none;line-height:1.05}
+.logo span{display:block;font-weight:400;font-size:11px;letter-spacing:.08em;color:var(--mute)}
+.nav{display:flex;gap:6px}
+.tab{font:600 13px Inter,sans-serif;min-height:38px;padding:7px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;display:inline-flex;align-items:center;white-space:nowrap}
+.tab[aria-current=page]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tab:focus-visible,.chip:focus-visible,.btn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+/* обложка раздела */
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-areas:"t c" "l c";column-gap:clamp(20px,4vw,56px);row-gap:22px;align-items:end;padding:clamp(12px,3vw,40px) 0 clamp(20px,3vw,32px)}
+.hero .ttl{grid-area:t}.collage{grid-area:c}.lead{grid-area:l}
+.lbl{font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.lbl span{white-space:nowrap;margin-right:10px}
+h1{font-weight:800;font-size:clamp(38px,7vw,84px);line-height:.95;letter-spacing:-.02em;margin:12px 0 0;text-transform:uppercase;text-wrap:balance}
+h1 em{font-style:normal;color:var(--acc)}
+.lead{font-size:17px;max-width:34em;margin:0 0 4px}
+.lead small{display:block;color:var(--mute);font-size:14px;margin-top:8px}
+.collage{position:relative;height:clamp(230px,32vw,420px);align-self:center}
+.collage img{position:absolute;width:46%;aspect-ratio:4/5;object-fit:cover;box-shadow:0 14px 34px rgba(0,0,0,.10);background:var(--note)}
+.collage img:nth-child(1){left:0;top:12%;transform:rotate(-4deg)}
+.collage img:nth-child(2){left:30%;top:0;transform:rotate(3deg);z-index:2}
+.collage img:nth-child(3){right:0;top:22%;transform:rotate(-2deg)}
+/* фильтры */
+.filters{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0;border-bottom:1px solid var(--line)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:5px 0}
+.row .k{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);width:64px;flex:none}
+.chip{font:500 14px Inter,sans-serif;min-height:38px;padding:7px 14px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;cursor:pointer}
+.chip:hover{background:rgba(0,0,0,.05)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.count{font-size:13px;color:var(--mute);margin:18px 0 0}
+/* карточки */
+.grid{display:grid;grid-auto-flow:row dense;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:44px clamp(16px,2.4vw,32px);padding:22px 0 56px}
+.card{display:flex;flex-direction:column}
+.meta{display:flex;justify-content:space-between;align-items:baseline;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.meta span:first-child{color:var(--ink)}
+.meta .tag{color:var(--acc);font-weight:600}
+.ph{position:relative;aspect-ratio:1;overflow:hidden;margin:8px 0 14px;background:var(--note)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.note{display:flex;align-items:flex-end;padding:18px}
+.note span{font-weight:800;text-transform:uppercase;font-size:clamp(20px,2.2vw,30px);line-height:1.02;text-wrap:balance}
+.card h3{font-size:15px;line-height:1.2;font-weight:800;text-transform:uppercase;margin:0 0 6px}
+.card .d{margin:0;font-size:13.5px;line-height:1.45;color:var(--mute)}
+.bot{margin-top:auto;padding-top:14px;font-size:15px;font-weight:600}
+.more{background:var(--note);text-decoration:none;padding:18px;display:flex;flex-direction:column;justify-content:space-between;min-height:240px}
+.more b{font-weight:800;text-transform:uppercase;font-size:clamp(22px,2.4vw,30px);line-height:1.02}
+.more b em{font-style:normal;color:var(--acc)}
+.more span{font-size:14px}
+/* мастер-класс */
+.mk{grid-column:span 2}
+.wbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,2.4vw,32px);margin-top:8px}
+.wbox .ph{margin:0}
+.wtxt{display:flex;flex-direction:column}
+.lbl2{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:16px 0 6px}
+.steps{margin:0;padding-left:18px;font-size:13.5px;line-height:1.5}
+.steps li{margin-bottom:3px}
+.need{list-style:none;margin:0;padding:0;font-size:13.5px}
+.need li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
+.need b{font-weight:600;white-space:nowrap}
+.empty{padding:40px 0;font-size:17px}
+/* финал */
+.end{border-top:1px solid var(--line);padding:clamp(32px,6vw,72px) 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+.end h2{font-weight:800;font-size:clamp(30px,5vw,56px);line-height:.98;text-transform:uppercase;margin:0;letter-spacing:-.02em}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.btn{font:500 15px Inter,sans-serif;height:48px;padding:0 22px;border:1px solid var(--ink);border-radius:999px;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
+.btn.fill{background:var(--ink);color:var(--bg)}
+.foot{display:flex;justify-content:space-between;padding:18px 0 28px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);gap:12px;flex-wrap:wrap}
+[hidden]{display:none!important}
+@media(max-width:760px){.hero{grid-template-columns:1fr;grid-template-areas:"c" "t" "l"}.end{grid-template-columns:1fr}}
+@media(max-width:600px){
+ .top{padding:14px 0}.tab{min-height:34px;padding:6px 12px;font-size:12px}
+ .row{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*max(4vw,16px));padding-inline:max(4vw,16px)}.row::-webkit-scrollbar{display:none}
+ .chip{flex:none;font-size:13px;min-height:34px;padding:6px 12px}.row .k{width:auto;font-size:11px}.filters{padding:8px 0}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 14px}.card h3{font-size:13px}.card .d{font-size:12.5px}.meta{font-size:10px}.ph{margin:10px 0 12px}.bot{font-size:13px}
+ .mk{grid-column:1/-1}.wbox{grid-template-columns:1fr}.note{padding:12px}.note span{font-size:17px}.more{min-height:0;padding:14px}.more b{font-size:19px}.more span{font-size:12.5px}
+ .btn{height:44px;font-size:14px;padding:0 18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header class="top">
+  <a class="logo" href="#idei">neprivychno.<span>практично</span></a>
+  <nav class="nav" aria-label="Разделы">
+   <a class="tab" href="#idei" data-tab="idei">Идеи</a>
+   <a class="tab" href="#ruki" data-tab="ruki">Своими руками</a>
+  </nav>
+ </header>
+
+ <section class="hero" data-page="idei">
+  <div class="ttl">
+   <div class="lbl"><span>( идеи )</span><span>( пополняю каждую неделю )</span></div>
+   <h1>Чем порадовать: <em id="n-idei">44</em> идеи</h1>
+  </div>
+  <div class="collage" aria-hidden="true"><img src="img/hero-1.jpg" alt=""><img src="img/hero-4.jpg" alt=""><img src="img/idea-zavtrak.jpg" alt=""></div>
+  <p class="lead">Собрала всё, что сама бы подарила или сделала для своих. Выбирай, кому.<small>Большинство идей почти ничего не стоят.</small></p>
+ </section>
+
+ <section class="hero" data-page="ruki" hidden>
+  <div class="ttl">
+   <div class="lbl"><span>( своими руками )</span><span>( на один вечер )</span></div>
+   <h1>Сделать самой: <em id="n-ruki">7</em> идей</h1>
+  </div>
+  <div class="collage" aria-hidden="true"><img src="img/diy-venok.jpg" alt=""><img src="img/diy-glintvein.jpg" alt=""><img src="img/diy-magnit.jpg" alt=""></div>
+  <p class="lead">Простые вещи, которые получаются с первого раза: шаги и что купить.<small>Подходят в подарок и для дома.</small></p>
+ </section>
+</div>
+
+<div class="filters"><div class="wrap">
+ <div class="row" id="who"><span class="k">Кому</span></div>
+ <div class="row" id="cost" data-page="idei"><span class="k">Цена</span></div>
+</div></div>
+
+<main class="wrap">
+ <p class="count" id="count" aria-live="polite"></p>
+ <div class="grid" id="grid"></div>
+ <section class="end">
+  <h2>Сохрани,<br>чтобы не потерять</h2>
+  <div class="acts">
+   <a class="btn fill" href="https://t.me/neprivichno_praktichno">Все находки в тг →</a>
+   <a class="btn" href="https://www.instagram.com/neprivychno.praktichno/">Инстаграм</a>
+  </div>
+ </section>
+ <footer class="foot"><span>Непривычно практично</span><span>собрано в Алматы</span></footer>
+</main>
+
+<script>
+{
+// t: idea | diy; w: кому; c: free | cheap | var (цена)
+const G=[
+ {t:'idea',i:'idea-chai.jpg',n:'Чай с вашими фото',d:'Обычный чай в пакетиках, но вместо ярлычков на ниточках ваши маленькие фотографии. Пьёшь и улыбаешься.',pl:'чай + печать фото',c:'cheap',w:['mama','drug','muzh','kol']},
+ {t:'idea',i:'idea-pismo2.jpg',n:'Письмо в будущее',d:'Напиши письмо и запечатай с пометкой «открыть 31 декабря 2027». Через год это будет лучший подарок.',pl:'бесплатно',c:'free',w:['drug','muzh','mama']},
+ {t:'idea',i:'idea-mama-svidanie.jpg',n:'Свидание с мамой',d:'Только вы вдвоём: кафе, где когда-то были вместе, прогулка без спешки и без телефонов.',pl:'цена разная',c:'var',w:['mama']},
+ {t:'idea',i:'idea-kvest.jpg',n:'Квест по дому',d:'Подарок спрятан, а к нему ведут записки-подсказки. Даже маленький подарок так становится событием.',pl:'бесплатно',c:'free',w:['teen','muzh']},
+ {t:'idea',i:'idea-uzhin.jpg',n:'Ужин, как в детстве',d:'Приготовь блюдо, которое тебе когда-то готовили. Свечи, скатерть, без телефонов.',pl:'стоимость продуктов',c:'cheap',w:['mama','muzh']},
+ {t:'idea',i:'idea-kino.jpg',n:'Домашний кинотеатр на двоих',d:'Проектор или простыня на стене, попкорн и тот фильм, который он давно хотел пересмотреть именно с тобой.',pl:'почти бесплатно',c:'free',w:['muzh']},
+ {t:'idea',i:'idea-52.jpg',n:'52 причины',d:'Банка с записками, почему ты его любишь. По одной на каждую неделю года.',pl:'бесплатно',c:'free',w:['muzh','drug']},
+ {t:'idea',i:'idea-playlist2.jpg',n:'Плейлист на год',d:'Собери плейлист из песен, которые напоминают о вас, и наклей QR-код на открытку.',pl:'бесплатно',c:'free',w:['teen','drug']},
+ {t:'idea',i:'idea-recepty.jpg',n:'Семейная книга рецептов',d:'Собери в одну тетрадь рецепты мамы, бабушки и свои: от руки, с пятнами и пометками на полях. Её будут передавать дальше.',pl:'цена тетради',c:'cheap',w:['mama']},
+ {t:'idea',i:'idea-mk.jpg',n:'Мастер-класс вдвоём',d:'Керамика, свечи или венок. Не вещь, а вечер вместе, и потом вещь, которую сделали сами.',pl:'цена разная',c:'var',w:['drug','mama']},
+ {t:'idea',i:'idea-bilety.jpg',n:'Билеты вместо вещи',d:'Концерт, кино, скалодром или каток. Вещи надоедают, а вечер вместе запоминается.',pl:'цена разная',c:'var',w:['teen','muzh','drug']},
+ {t:'idea',i:'idea-zavtrak.jpg',n:'Завтрак без повода',d:'Субботний завтрак в постель: его любимое, кофе как он любит. Не за что-то, просто так.',pl:'стоимость продуктов',c:'cheap',w:['muzh','mama']},
+ {t:'idea',i:'idea-kofe.jpg',n:'Кофе на неделю',d:'Пять пакетиков дрип-кофе, подписанных по дням: «понедельник, держись», «пятница, почти всё».',pl:'недорого',c:'cheap',w:['kol']},
+ {t:'idea',i:'idea-foto.jpg',n:'Фотоальбом года',d:'Распечатай двадцать фото этого года и сложи в конверт. Телефон хранит, но никто не листает.',pl:'цена печати',c:'cheap',w:['mama','dom']},
+ {t:'idea',i:'idea-urok.jpg',n:'Урок от мамы',d:'Попроси научить тебя тому, что она умеет лучше всех: лепить пельмени, вязать, печь её пирог. Подарок — твоё время и интерес.',pl:'бесплатно',c:'free',w:['mama']},
+ {t:'idea',i:'idea-otkrytka.jpg',n:'Открытка от всего отдела',d:'Одна большая открытка, где каждый написал по строчке. Её не выбрасывают.',pl:'почти бесплатно',c:'free',w:['kol']},
+ {t:'idea',i:'idea-den-bez-del.jpg',n:'День без дел',d:'Сертификат от тебя: целый день она ничего не делает, а ты берёшь всё на себя.',pl:'бесплатно',c:'free',w:['mama','muzh']},
+ {t:'idea',i:'idea-hobbi2.jpg',n:'Вечер его хобби',d:'Целый вечер погружаешься в то, что любит он: футбол, игры, машины. И задаёшь вопросы, а не терпишь.',pl:'бесплатно',c:'free',w:['muzh']},
+ {t:'idea',i:'idea-vecher2.jpg',n:'Вечер для себя',d:'Ванна, книга, свеча, а телефон в другой комнате. Подарок, который почему-то всё время откладываешь.',pl:'бесплатно',c:'free',w:['dom']},
+ {t:'idea',i:'idea-mama-molodost.jpg',n:'Мама в молодости',d:'Найди её старое фото, отсканируй, напечатай крупно и вставь в рамку. Она увидит себя так, как давно не видела.',pl:'печать + рамка',c:'cheap',w:['mama']},
+ {t:'idea',i:'idea-ugol.jpg',n:'Порядок в его углу',d:'Гараж, балкон или ящик с инструментами: разобрать вместе, подписать коробки. Звучит скучно, а он оценит.',pl:'бесплатно',c:'free',w:['muzh']},
+ {t:'idea',i:'idea-kniga-dr.jpg',n:'Книга, где он в главной роли',d:'Фотокнига ко дню рождения: детские фото, смешные кадры и пара строк от каждого, кто его любит. Спецвыпуск в одном экземпляре.',pl:'цена печати',c:'var',w:['muzh','mama','drug']},
+ {t:'idea',i:'idea-etiketka.jpg',n:'Бутылка с вашей этикеткой',d:'Вино, шампанское или лимонад, а на этикетке его детское фото и «выдержка с 1990». Идеально, когда идёшь в гости и не хочется с пустыми руками.',pl:'недорого',c:'cheap',w:['drug','kol','muzh','mama']},
+ {t:'idea',i:'idea-semya.jpg',n:'Семейная фотосессия',d:'Все вместе, в студии, хотя бы раз. Через десять лет это будет главное фото в доме.',pl:'цена разная',c:'var',w:['mama','dom']},
+ {t:'idea',i:'idea-spa2.jpg',n:'Хаммам или спа вдвоём',d:'Сертификат в хаммам или спа. Лучше с тобой, чтобы точно сходила, а не берегла «на потом».',pl:'цена разная',c:'var',w:['mama','drug']},
+ {t:'idea',i:'idea-korobka.jpg',n:'Коробка на плохой день',d:'Любимый чай, шоколадка, тёплые носки и записка с вашей общей шуткой. Пусть откроет, когда грустно.',pl:'недорого',c:'cheap',w:['drug']},
+ {t:'idea',i:'idea-plenka.jpg',n:'Плёнка на вечер',d:'Одноразовая плёночная камера на вашу встречу. Через неделю — конверт с отпечатками, кривыми и самыми живыми.',pl:'плёнка + печать',c:'cheap',w:['drug','teen']},
+ {t:'idea',i:'idea-kruzhka.jpg',n:'Ваша шутка на кружке',d:'Фраза, которую понимаете только вы двое, на кружке или футболке. Остальные пусть гадают.',pl:'недорого',c:'cheap',w:['drug','kol']},
+ {t:'idea',i:'idea-video.jpg',n:'Видео от всех',d:'Собери короткие поздравления от общих друзей и родных в один ролик. Плачут все, даже те, кто «не такой».',pl:'бесплатно',c:'free',w:['drug','mama','muzh']},
+ {t:'idea',n:'Ужин-путешествие',d:'Выбери страну, куда вы давно хотите поехать: её блюда, её музыка, может, даже фильм оттуда.',pl:'стоимость продуктов',c:'cheap',w:['muzh','drug','mama']},
+ {t:'idea',i:'idea-rastenie.jpg',n:'Растение на стол',d:'Маленькое, неприхотливое, с запиской «поливать по понедельникам». Офис сразу становится чуть живее.',pl:'недорого',c:'cheap',w:['kol','dom']},
+ {t:'idea',i:'idea-stikery2.jpg',n:'Стикеры-комплименты',d:'Десять записок о том, что ты в нём ценишь, спрятанных в ящике, блокноте и под клавиатурой. Находит до самого марта.',pl:'бесплатно',c:'free',w:['kol']},
+ {t:'idea',i:'idea-pechenie.jpg',n:'Коробка домашнего печенья',d:'Испечь самой несколько видов печенья и собрать в одну коробку: орешки со сгущёнкой, песочное, с корицей, овсяное с шоколадной крошкой. Каждому близкому по коробке.',pl:'стоимость продуктов',c:'cheap',w:['drug','kol','mama']},
+ {t:'idea',i:'idea-ponchiki.jpg',n:'Пончики на весь отдел',d:'В понедельник, без повода, с открыткой от тебя. Самый быстрый способ стать любимым коллегой.',pl:'недорого',c:'cheap',w:['kol']},
+ {t:'idea',i:'idea-stikerpak7.jpg',n:'Свой стикерпак в Telegram',d:'Стикеры из его фото и смешных моментов. Делается за вечер, а пользоваться им будет весь класс.',pl:'бесплатно',c:'free',w:['teen','drug']},
+ {t:'idea',i:'idea-dekor2.jpg',n:'Его комната, его правила',d:'Переделать его комнату вместе: гирлянда, постеры, новая подушка. Комната, как хочет он, а не как удобно взрослым.',pl:'недорого',c:'cheap',w:['teen','dom']},
+ {t:'idea',i:'idea-glamping.jpg',n:'Глэмпинг на ночь',d:'Домик в горах, звёзды и никакого вайфая. Ну, почти никакого.',pl:'цена разная',c:'var',w:['teen','muzh','drug']},
+ {t:'idea',i:'idea-karta.jpg',n:'Карта ваших мест',d:'Карта вашего города, где отмечены первое свидание, первая квартира и то самое кафе. В рамку и на стену.',pl:'цена печати',c:'cheap',w:['muzh']},
+ {t:'idea',i:'idea-igrushka.jpg',n:'Игрушка с годом',d:'Каждый год одна новая игрушка на ёлку, на обороте дата. Через десять лет ёлка расскажет вашу историю.',pl:'недорого',c:'cheap',w:['dom','mama']},
+ {t:'idea',i:'idea-kapsula.jpg',n:'Капсула времени',d:'Каждый кладёт записку и одну вещь. Запечатать и открыть через пять лет.',pl:'бесплатно',c:'free',w:['dom','mama']},
+ {t:'idea',i:'idea-utro.jpg',n:'Первое утро года',d:'Завтрак в пижамах, и никуда не надо. Каждый пишет желание на год, листки прячете в конверт, а через год смотрите, что сбылось.',pl:'бесплатно',c:'free',w:['dom']},
+ {t:'idea',i:'idea-cvety2.jpg',n:'Цветы по подписке',d:'Себе — букет каждую пятницу, просто так. Маме — подписка, чтобы цветы приходили весь месяц.',pl:'недорого',c:'cheap',w:['dom','mama']},
+ {t:'idea',i:'idea-kniga-podpis2.jpg',n:'Книга с подписью',d:'Любимая книга, а на форзаце — почему именно она и почему именно этому человеку. Подпись важнее книги.',pl:'цена книги',c:'cheap',w:['drug','muzh','teen']},
+ {t:'idea',i:'idea-foto-elka.jpg',n:'Фото на ёлку',d:'Ваши фото в маленьких рамках-игрушках. Самые красивые шары на ёлке — с лицами.',pl:'недорого',c:'cheap',w:['mama','dom']},
+ {t:'diy',i:'diy-kasseta3.jpg',n:'Голос на кассете',d:'Открытка, которая говорит твоим голосом. Для тех, кто живёт далеко.',total:'недорого',w:['mama','muzh','drug'],steps:['купи открытку-кассету с записью голоса','запиши 60 секунд того, что обычно не говоришь вслух','подпиши от руки и вручи'],need:[['аудио-открытка «Кассета»',''],['тихая комната и минута смелости','']]},
+ {t:'diy',i:'diy-vaza2.jpg',n:'Ваза с вашими фото',d:'Белая ваза, а на ней ваши общие фото. Семейные — для мамы, смешные — для подруги, офисные будни — для коллеги.',total:'недорого',w:['mama','drug','kol'],steps:['выбери 5–7 фото и сделай их чёрно-белыми или в одном тоне','распечатай на водных наклейках (декали)','перенеси на вазу и покрой лаком'],need:[['белая керамическая ваза',''],['бумага для водных наклеек',''],['прозрачный лак','']]},
+ {t:'diy',i:'diy-glintvein.jpg',n:'Набор для глинтвейна',d:'Специи и сушёные апельсины в красивой банке, на бирке рецепт. Осталось добавить вино или вишнёвый сок.',total:'недорого',w:['kol','drug','mama'],steps:['сложи в банку корицу, гвоздику, бадьян и кардамон','сверху — пара сушёных долек апельсина','привяжи бирку с рецептом на джут'],need:[['банка с крышкой',''],['специи для глинтвейна',''],['сушёные апельсины',''],['бирка и джут','']]},
+ {t:'diy',i:'diy-futbolka.jpg',n:'Футболка с вашей шуткой',d:'Фраза, которую понимаете только вы, или самое нелепое общее фото. Носить будет с гордостью.',total:'недорого',w:['drug','muzh','teen'],steps:['придумай надпись или выбери фото','распечатай на термотрансферной бумаге или закажи печать в копицентре','перенеси утюгом на футболку'],need:[['белая хлопковая футболка',''],['термотрансферная бумага','']]},
+ {t:'diy',i:'diy-venok.jpg',n:'Еловый венок на дверь',d:'Живые ветки на проволочном кольце. Пахнет весь подъезд.',total:'недорого',w:['dom','mama'],steps:['нарежь ветки по 15–20 см','приматывай пучками к кольцу по кругу, в одну сторону','добавь шишки и бант'],need:[['проволочный каркас для венка',''],['еловые ветки (на ёлочном базаре часто отдают обрезки)',''],['флористическая проволока и лента','']]},
+ {t:'diy',i:'diy-magnit.jpg',n:'Магнит с фото',d:'Как ёлочные игрушки из фольги, которые сейчас делают все, только внутри маленькое фото, а сзади магнит. Висит на холодильнике круглый год.',total:'недорого',w:['mama','drug','dom'],steps:['вырежь рамку из фольги для тиснения','выдави узор пустой ручкой на мягкой подложке','вклей фото, сзади приклей магнит'],need:[['фольга для тиснения',''],['магнитная лента',''],['маленькое фото и клей','']]},
+ {t:'diy',i:'diy-poslanie.jpg',n:'Послание в самый нужный момент',d:'Несколько аудио-кассет с твоим голосом: «когда грустно», «когда радостно», «когда не спится», «когда скучаешь по мне». Все в красивой коробке, чтобы в нужный момент было что включить.',total:'недорого',w:['mama','drug','muzh'],steps:['придумай 4–6 случаев и подпиши кассеты','запиши на каждую то, что хочешь сказать именно в такой момент','сложи в коробку и на крышке напиши «включать по ситуации»'],need:[['аудио-открытки «Кассета»',''],['красивая коробка',''],['наклейки или маркер для подписей','']]}
+];
+const WHO=[['all','Всем'],['mama','Маме'],['drug','Подруге'],['muzh','Мужу'],['kol','Коллеге'],['teen','Подростку'],['dom','Себе и домой']];
+const COST=[['all','Любая'],['free','Бесплатно'],['cheap','Недорого'],['var','Цена разная']];
+const st={tab:'idei',who:'all',cost:'all'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=i=>String(i).padStart(2,'0');
+const pl=(n,a,b,c)=>n%10===1&&n%100!==11?a:[2,3,4].includes(n%10)&&![12,13,14].includes(n%100)?b:c;
+const IDEAS=G.filter(g=>g.t==='idea'),DIY=G.filter(g=>g.t==='diy');
+document.getElementById('n-idei').textContent=IDEAS.length;
+document.getElementById('n-ruki').textContent=DIY.length;
+function chips(id,list,key){document.getElementById(id).insertAdjacentHTML('beforeend',list.map(([v,t])=>`<button class="chip" data-k="${key}" data-v="${v}">${t}</button>`).join(''))}
+chips('who',WHO,'who');chips('cost',COST,'cost');
+const pic=g=>g.i?`<div class="ph"><img src="img/${esc(g.i)}" alt="${esc(g.n)}" loading="lazy"></div>`:`<div class="ph note"><span>${esc(g.n)}</span></div>`;
+function idea(g,k){return `<article class="card">
+ <div class="meta"><span>( ${pad(k+1)} )</span><span class="tag">идея</span></div>
+ ${pic(g)}${g.i?`<h3>${esc(g.n)}</h3>`:''}<p class="d">${esc(g.d)}</p>
+ <div class="bot">${esc(g.pl)}</div></article>`}
+function diy(g,k){return `<article class="card mk">
+ <div class="meta"><span>( ${pad(k+1)} )</span><span class="tag">своими руками</span></div>
+ <div class="wbox">${pic(g)}<div class="wtxt">
+  <h3>${esc(g.n)}</h3><p class="d">${esc(g.d)}</p>
+  <div class="lbl2">как</div><ol class="steps">${g.steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>
+  <div class="lbl2">что нужно</div><ul class="need">${g.need.map(([x,c])=>`<li><span>${esc(x)}</span>${c?`<b>${esc(c)}</b>`:''}</li>`).join('')}</ul>
+  <div class="bot">${esc(g.total)}</div></div></div></article>`}
+const moreCard=`<a class="card more" href="#ruki"><b>Сделать <em>самой</em>: ${DIY.length} ${pl(DIY.length,'идея','идеи','идей')}</b><span>Шаги и что купить →</span></a>`;
+function render(){
+ document.querySelectorAll('[data-page]').forEach(e=>e.hidden=e.dataset.page!==st.tab);
+ document.querySelectorAll('.tab').forEach(t=>{if(t.dataset.tab===st.tab)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')});
+ const src=st.tab==='ruki'?DIY:IDEAS;
+ const L=src.filter(g=>(st.who==='all'||g.w.includes(st.who))&&(st.tab==='ruki'||st.cost==='all'||g.c===st.cost));
+ let h=L.map(st.tab==='ruki'?diy:idea).join('');
+ if(st.tab==='idei'&&L.length)h+=moreCard;
+ document.getElementById('grid').innerHTML=L.length?h:'<p class="empty">Тут пока пусто, но я пополняю список каждую неделю.</p>';
+ const n=L.length;
+ document.getElementById('count').textContent=`${n} ${st.tab==='ruki'?pl(n,'мастер-класс','мастер-класса','мастер-классов'):pl(n,'идея','идеи','идей')}`;
+ document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',st[c.dataset.k]===c.dataset.v));
+}
+function fromHash(){st.tab=location.hash==='#ruki'?'ruki':'idei'}
+addEventListener('hashchange',()=>{fromHash();render();scrollTo(0,0)});
+document.querySelector('.filters').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;st[c.dataset.k]=c.dataset.v;render();
+ const F=document.querySelector('.filters'),cn=document.getElementById('count');
+ const top=Math.max(0,cn.getBoundingClientRect().top+scrollY-F.offsetHeight-4);
+ if(scrollY>top)scrollTo({top,behavior:'smooth'})});
+fromHash();render();
+}
+</script>
+</body>
+</html>
