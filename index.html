@@ -108,7 +108,7 @@ h1 em{font-style:normal;color:var(--acc)}
  <section class="hero" data-page="idei">
   <div class="ttl">
    <div class="lbl"><span>( идеи )</span><span>( пополняю каждую неделю )</span></div>
-   <h1>Чем порадовать: <em id="n-idei">44</em> идеи</h1>
+   <h1>Чем порадовать: <em id="n-all">51</em> <span id="w-all">идея</span></h1>
   </div>
   <div class="collage" aria-hidden="true"><img src="img/hero-1.jpg" alt=""><img src="img/hero-4.jpg" alt=""><img src="img/idea-zavtrak.jpg" alt=""></div>
   <p class="lead">Собрала всё, что сама бы подарила или сделала для своих. Выбирай, кому.<small>Большинство идей почти ничего не стоят.</small></p>
@@ -205,7 +205,9 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const pad=i=>String(i).padStart(2,'0');
 const pl=(n,a,b,c)=>n%10===1&&n%100!==11?a:[2,3,4].includes(n%10)&&![12,13,14].includes(n%100)?b:c;
 const IDEAS=G.filter(g=>g.t==='idea'),DIY=G.filter(g=>g.t==='diy');
-document.getElementById('n-idei').textContent=IDEAS.length;
+// в заголовке — всё, что есть на сайте: идеи + своими руками + будущие разделы
+document.getElementById('n-all').textContent=G.length;
+document.getElementById('w-all').textContent=pl(G.length,'идея','идеи','идей');
 document.getElementById('n-ruki').textContent=DIY.length;
 function chips(id,list,key){document.getElementById(id).insertAdjacentHTML('beforeend',list.map(([v,t])=>`<button class="chip" data-k="${key}" data-v="${v}">${t}</button>`).join(''))}
 chips('who',WHO,'who');chips('cost',COST,'cost');
