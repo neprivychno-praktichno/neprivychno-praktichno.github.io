@@ -22,10 +22,7 @@ a{color:inherit}
 .top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0}
 .logo{font-weight:800;font-size:15px;letter-spacing:.01em;text-transform:uppercase;text-decoration:none;line-height:1.05}
 .logo span{display:block;font-weight:400;font-size:11px;letter-spacing:.08em;color:var(--mute)}
-.nav{display:flex;gap:6px}
-.tab{font:600 13px Inter,sans-serif;min-height:38px;padding:7px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;display:inline-flex;align-items:center;white-space:nowrap}
-.tab[aria-current=page]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.tab:focus-visible,.chip:focus-visible,.btn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.chip:focus-visible,.btn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 /* обложка раздела */
 .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-areas:"t c" "l c";column-gap:clamp(20px,4vw,56px);row-gap:22px;align-items:end;padding:clamp(12px,3vw,40px) 0 clamp(20px,3vw,32px)}
 .hero .ttl{grid-area:t}.collage{grid-area:c}.lead{grid-area:l}
@@ -87,7 +84,7 @@ h1 em{font-style:normal;color:var(--acc)}
 [hidden]{display:none!important}
 @media(max-width:760px){.hero{grid-template-columns:1fr;grid-template-areas:"c" "t" "l"}.collage{height:calc(74vw + 16px);max-height:560px}.end{grid-template-columns:1fr}}
 @media(max-width:600px){
- .top{padding:14px 0}.tab{min-height:34px;padding:6px 12px;font-size:12px}
+ .top{padding:14px 0}
  .row{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*max(4vw,16px));padding-inline:max(4vw,16px)}.row::-webkit-scrollbar{display:none}
  .chip{flex:none;font-size:13px;min-height:34px;padding:6px 12px}.row .k{width:auto;font-size:11px}.filters{padding:8px 0}
  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 14px}.card h3{font-size:13px}.card .d{font-size:12.5px}.meta{font-size:10px}.ph{margin:10px 0 12px}.bot{font-size:13px}
@@ -98,33 +95,22 @@ h1 em{font-style:normal;color:var(--acc)}
 <body>
 <div class="wrap">
  <header class="top">
-  <a class="logo" href="#idei">neprivychno.<span>практично</span></a>
-  <nav class="nav" aria-label="Разделы">
-   <a class="tab" href="#idei" data-tab="idei">Идеи</a>
-   <a class="tab" href="#ruki" data-tab="ruki">Своими руками</a>
-  </nav>
+  <a class="logo" href="./">neprivychno.<span>практично</span></a>
  </header>
 
- <section class="hero" data-page="idei">
+ <section class="hero">
   <div class="ttl">
-   <div class="lbl"><span>( идеи )</span><span>( пополняю каждую неделю )</span></div>
+   <div class="lbl"><span>( идеи и мастер-классы )</span><span>( пополняю каждую неделю )</span></div>
    <h1>Чем порадовать: <em id="n-all">51</em> <span id="w-all">идея</span></h1>
   </div>
   <div class="collage" aria-hidden="true"><img src="img/hero-1.jpg" alt=""><img src="img/hero-4.jpg" alt=""><img src="img/idea-zavtrak.jpg" alt=""></div>
   <p class="lead">Собрала всё, что сама бы подарила или сделала для своих. Выбирай, кому.<small>Большинство идей почти ничего не стоят.</small></p>
  </section>
 
- <section class="hero" data-page="ruki" hidden>
-  <div class="ttl">
-   <div class="lbl"><span>( своими руками )</span><span>( на один вечер )</span></div>
-   <h1>Сделать самой: <em id="n-ruki">7</em> идей</h1>
-  </div>
-  <div class="collage" aria-hidden="true"><img src="img/diy-venok.jpg" alt=""><img src="img/diy-glintvein.jpg" alt=""><img src="img/diy-magnit.jpg" alt=""></div>
-  <p class="lead">Простые вещи, которые получаются с первого раза: шаги и что купить.<small>Подходят в подарок и для дома.</small></p>
- </section>
 </div>
 
 <div class="filters"><div class="wrap">
+ <div class="row" id="what"><span class="k">Что</span></div>
  <div class="row" id="who"><span class="k">Кому</span></div>
 </div></div>
 
@@ -198,7 +184,8 @@ const G=[
  {t:'diy',i:'diy-poslanie.jpg',n:'Послание в самый нужный момент',d:'Несколько аудио-кассет с твоим голосом: «когда грустно», «когда радостно», «когда не спится», «когда скучаешь по мне». Все в красивой коробке, чтобы в нужный момент было что включить.',total:'недорого',w:['mama','drug','muzh'],steps:['придумай 4–6 случаев и подпиши кассеты','запиши на каждую то, что хочешь сказать именно в такой момент','сложи в коробку и на крышке напиши «включать по ситуации»'],need:[['аудио-открытки «Кассета»',''],['красивая коробка',''],['наклейки или маркер для подписей','']]}
 ];
 const WHO=[['all','Всем'],['mama','Маме'],['drug','Подруге'],['muzh','Мужу'],['kol','Коллеге'],['teen','Подростку'],['dom','Себе и домой']];
-const st={tab:'idei',who:'all'};
+const st={what:'all',who:'all'};
+const WHAT=[['all','Всё'],['idei','Идеи'],['ruki','Своими руками']];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=i=>String(i).padStart(2,'0');
 const pl=(n,a,b,c)=>n%10===1&&n%100!==11?a:[2,3,4].includes(n%10)&&![12,13,14].includes(n%100)?b:c;
@@ -206,9 +193,8 @@ const IDEAS=G.filter(g=>g.t==='idea'),DIY=G.filter(g=>g.t==='diy');
 // в заголовке — всё, что есть на сайте: идеи + своими руками + будущие разделы
 document.getElementById('n-all').textContent=G.length;
 document.getElementById('w-all').textContent=pl(G.length,'идея','идеи','идей');
-document.getElementById('n-ruki').textContent=DIY.length;
 function chips(id,list,key){document.getElementById(id).insertAdjacentHTML('beforeend',list.map(([v,t])=>`<button class="chip" data-k="${key}" data-v="${v}">${t}</button>`).join(''))}
-chips('who',WHO,'who');
+chips('what',WHAT,'what');chips('who',WHO,'who');
 const pic=g=>g.i?`<div class="ph"><img src="img/${esc(g.i)}" alt="${esc(g.n)}" loading="lazy"></div>`:`<div class="ph note"><span>${esc(g.n)}</span></div>`;
 function idea(g,k){return `<article class="card">
  <div class="meta"><span>( ${pad(k+1)} )</span><span class="tag">идея</span></div>
@@ -220,21 +206,23 @@ function diy(g,k){return `<article class="card mk">
   <div class="lbl2">как</div><ol class="steps">${g.steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>
   <div class="lbl2">что нужно</div><ul class="need">${g.need.map(([x,c])=>`<li><span>${esc(x)}</span>${c?`<b>${esc(c)}</b>`:''}</li>`).join('')}</ul></div></div></article>`}
 const moreCard=`<a class="card more" href="#ruki"><b>Сделать <em>самой</em>: ${DIY.length} ${pl(DIY.length,'идея','идеи','идей')}</b><span>Шаги и что купить →</span></a>`;
+// «Всё»: идеи вперемешку с мастер-классами (после каждых 6 идей — один мастер-класс)
+function mixed(){const out=[];let j=0;IDEAS.forEach((g,i)=>{out.push(g);if(i%6===5&&j<DIY.length)out.push(DIY[j++])});return out.concat(DIY.slice(j))}
 function render(){
- document.querySelectorAll('[data-page]').forEach(e=>e.hidden=e.dataset.page!==st.tab);
- document.querySelectorAll('.tab').forEach(t=>{if(t.dataset.tab===st.tab)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')});
- const src=st.tab==='ruki'?DIY:IDEAS;
+ const src=st.what==='ruki'?DIY:st.what==='idei'?IDEAS:mixed();
  const L=src.filter(g=>(st.who==='all'||g.w.includes(st.who)));
- let h=L.map(st.tab==='ruki'?diy:idea).join('');
- if(st.tab==='idei'&&L.length)h+=moreCard;
+ let h=L.map((g,k)=>g.t==='diy'?diy(g,k):idea(g,k)).join('');
+ if(st.what==='idei'&&L.length)h+=moreCard;
  document.getElementById('grid').innerHTML=L.length?h:'<p class="empty">Тут пока пусто, но я пополняю список каждую неделю.</p>';
  const n=L.length;
- document.getElementById('count').textContent=`${n} ${st.tab==='ruki'?pl(n,'мастер-класс','мастер-класса','мастер-классов'):pl(n,'идея','идеи','идей')}`;
+ document.getElementById('count').textContent=`${n} ${st.what==='ruki'?pl(n,'мастер-класс','мастер-класса','мастер-классов'):pl(n,'идея','идеи','идей')}`;
  document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',st[c.dataset.k]===c.dataset.v));
 }
-function fromHash(){st.tab=location.hash==='#ruki'?'ruki':'idei'}
-addEventListener('hashchange',()=>{fromHash();render();scrollTo(0,0)});
-document.querySelector('.filters').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;st[c.dataset.k]=c.dataset.v;render();
+function fromHash(){const h=location.hash.slice(1);st.what=WHAT.some(([v])=>v===h)?h:'all'}
+addEventListener('hashchange',()=>{fromHash();render()});
+document.querySelector('.filters').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;st[c.dataset.k]=c.dataset.v;
+ if(c.dataset.k==='what')try{history.replaceState(null,'',st.what==='all'?location.pathname:'#'+st.what)}catch(err){}
+ render();
  const F=document.querySelector('.filters'),cn=document.getElementById('count');
  const top=Math.max(0,cn.getBoundingClientRect().top+scrollY-F.offsetHeight-4);
  if(scrollY>top)scrollTo({top,behavior:'smooth'})});
