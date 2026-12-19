@@ -34,7 +34,7 @@ h1 em{font-style:normal;color:var(--acc)}
 .lead small{display:block;color:var(--mute);font-size:14px;margin-top:8px}
 .collage{position:relative;height:clamp(230px,32vw,420px);align-self:center}
 .collage img{position:absolute;width:46%;aspect-ratio:4/5;object-fit:cover;box-shadow:0 14px 34px rgba(0,0,0,.10);background:var(--note)}
-.collage img{transition:opacity .25s}.collage.swap img{opacity:0}@media(prefers-reduced-motion:reduce){.collage img{transition:none}}
+
 .collage img:nth-child(1){left:0;top:12%;transform:rotate(-4deg)}
 .collage img:nth-child(2){left:30%;top:0;transform:rotate(3deg);z-index:2}
 .collage img:nth-child(3){right:0;top:22%;transform:rotate(-2deg)}
@@ -104,7 +104,7 @@ h1 em{font-style:normal;color:var(--acc)}
    <div class="lbl"><span>( пополняю каждую неделю )</span></div>
    <h1>Чем порадовать близких: <span style="white-space:nowrap"><em id="n-all">51</em> <span id="w-all">идея</span></span></h1>
   </div>
-  <div class="collage" id="collage" aria-hidden="true"><img src="img/hero-1.jpg" alt=""><img src="img/diy-venok.jpg" alt=""><img src="img/idea-zavtrak.jpg" alt=""></div>
+  <div class="collage" id="collage" aria-hidden="true"><img src="img/hero-1.jpg" alt=""><img src="img/hero-4.jpg" alt=""><img src="img/hero-3.jpg" alt=""></div>
   <p class="lead">Собрала всё, что сама бы подарила или сделала для своих. Выбирай, кому.</p>
  </section>
 
@@ -187,12 +187,13 @@ const G=[
 const WHO=[['all','Всем'],['mama','Маме'],['drug','Подруге'],['muzh','Мужу'],['kol','Коллеге'],['teen','Подростку'],['dom','Себе и домой']];
 const st={what:'all',who:'all'};
 const WHAT=[['all','Всё'],['idei','Идеи'],['ruki','Своими руками']];
-// фото в шапке для каждого раздела («Всё» — смесь идей и мастер-классов)
-const HERO={all:['hero-1.jpg','diy-venok.jpg','idea-zavtrak.jpg'],idei:['hero-1.jpg','hero-4.jpg','idea-zavtrak.jpg'],ruki:['diy-venok.jpg','diy-glintvein.jpg','diy-magnit.jpg']};
-let heroNow='all',heroFirst=true;
-function hero(){const first=heroFirst;heroFirst=false;if(heroNow===st.what)return;heroNow=st.what;const c=document.getElementById('collage'),set=HERO[st.what]||HERO.all;
- if(first){c.querySelectorAll('img').forEach((im,i)=>im.src='img/'+set[i]);return}
- c.classList.add('swap');setTimeout(()=>{c.querySelectorAll('img').forEach((im,i)=>im.src='img/'+set[i]);setTimeout(()=>c.classList.remove('swap'),30)},250)}
+// фото в шапке: «Всё» и «Идеи» — как в первой версии, «Своими руками» — мастер-классы
+const HERO={all:['hero-1.jpg','hero-4.jpg','hero-3.jpg'],idei:['hero-1.jpg','hero-4.jpg','hero-3.jpg'],ruki:['diy-venok.jpg','diy-glintvein.jpg','diy-magnit.jpg']};
+// заранее загружаем все фото шапки, чтобы смена была мгновенной
+Object.values(HERO).flat().forEach(f=>{const im=new Image();im.src='img/'+f});
+let heroNow='all';
+function hero(){if(heroNow===st.what)return;heroNow=st.what;const set=HERO[st.what]||HERO.all;
+ document.querySelectorAll('#collage img').forEach((im,i)=>im.src='img/'+set[i])}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=i=>String(i).padStart(2,'0');
 const pl=(n,a,b,c)=>n%10===1&&n%100!==11?a:[2,3,4].includes(n%10)&&![12,13,14].includes(n%100)?b:c;
