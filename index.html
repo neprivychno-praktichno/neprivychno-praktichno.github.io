@@ -185,7 +185,7 @@ const G=[
  {t:'diy',i:'diy-poslanie.jpg',n:'Послание в самый нужный момент',d:'Несколько аудио-кассет с твоим голосом: «когда грустно», «когда радостно», «когда не спится», «когда скучаешь по мне». Все в красивой коробке, чтобы в нужный момент было что включить.',total:'недорого',w:['mama','drug','muzh'],steps:['придумай 4–6 случаев и подпиши кассеты','запиши на каждую то, что хочешь сказать именно в такой момент','сложи в коробку и на крышке напиши «включать по ситуации»'],need:[['аудио-открытки «Кассета»',''],['красивая коробка',''],['наклейки или маркер для подписей','']]}
 ];
 const WHO=[['all','Всем'],['mama','Маме'],['drug','Подруге'],['muzh','Мужу'],['kol','Коллеге'],['teen','Подростку'],['dom','Себе и домой']];
-const st={what:'all',who:'all'};
+const st={what:'idei',who:'all'};
 const WHAT=[['all','Всё'],['idei','Идеи'],['ruki','Своими руками']];
 // фото в шапке: «Всё» и «Идеи» — как в первой версии, «Своими руками» — мастер-классы
 const HERO={all:['hero-1.jpg','hero-4.jpg','hero-3.jpg'],idei:['hero-1.jpg','hero-4.jpg','hero-3.jpg'],ruki:['diy-venok.jpg','diy-glintvein.jpg','diy-magnit.jpg']};
@@ -227,11 +227,11 @@ function render(){
  document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',st[c.dataset.k]===c.dataset.v));
  hero();
 }
-// по умолчанию «Всё»; ссылка #ruki сразу открывает мастер-классы. Старый #idei из прежних вкладок больше не переключает
-function fromHash(){st.what=location.hash==='#ruki'?'ruki':'all';if(location.hash&&location.hash!=='#ruki')try{history.replaceState(null,'',location.pathname)}catch(err){}}
+// по умолчанию «Идеи»; ссылка #ruki сразу открывает мастер-классы, #all — всё вместе
+function fromHash(){st.what=location.hash==='#ruki'?'ruki':location.hash==='#all'?'all':'idei';if(location.hash&&location.hash!=='#ruki'&&location.hash!=='#all')try{history.replaceState(null,'',location.pathname)}catch(err){}}
 addEventListener('hashchange',()=>{fromHash();render()});
 document.querySelector('.filters').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;st[c.dataset.k]=c.dataset.v;
- if(c.dataset.k==='what')try{history.replaceState(null,'',st.what==='ruki'?'#ruki':location.pathname)}catch(err){}
+ if(c.dataset.k==='what')try{history.replaceState(null,'',st.what==='idei'?location.pathname:'#'+st.what)}catch(err){}
  render();
  const F=document.querySelector('.filters'),cn=document.getElementById('count');
  const top=Math.max(0,cn.getBoundingClientRect().top+scrollY-F.offsetHeight-4);
