@@ -100,7 +100,7 @@ h1 em{font-style:normal;color:var(--acc)}
 
  <section class="hero">
   <div class="ttl">
-   <div class="lbl"><span>( идеи и мастер-классы )</span><span>( пополняю каждую неделю )</span></div>
+   <div class="lbl"><span>( пополняю каждую неделю )</span></div>
    <h1>Чем порадовать: <em id="n-all">51</em> <span id="w-all">идея</span></h1>
   </div>
   <div class="collage" aria-hidden="true"><img src="img/hero-1.jpg" alt=""><img src="img/hero-4.jpg" alt=""><img src="img/idea-zavtrak.jpg" alt=""></div>
@@ -218,10 +218,11 @@ function render(){
  document.getElementById('count').textContent=`${n} ${st.what==='ruki'?pl(n,'мастер-класс','мастер-класса','мастер-классов'):pl(n,'идея','идеи','идей')}`;
  document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',st[c.dataset.k]===c.dataset.v));
 }
-function fromHash(){const h=location.hash.slice(1);st.what=WHAT.some(([v])=>v===h)?h:'all'}
+// по умолчанию «Всё»; ссылка #ruki сразу открывает мастер-классы. Старый #idei из прежних вкладок больше не переключает
+function fromHash(){st.what=location.hash==='#ruki'?'ruki':'all';if(location.hash&&location.hash!=='#ruki')try{history.replaceState(null,'',location.pathname)}catch(err){}}
 addEventListener('hashchange',()=>{fromHash();render()});
 document.querySelector('.filters').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;st[c.dataset.k]=c.dataset.v;
- if(c.dataset.k==='what')try{history.replaceState(null,'',st.what==='all'?location.pathname:'#'+st.what)}catch(err){}
+ if(c.dataset.k==='what')try{history.replaceState(null,'',st.what==='ruki'?'#ruki':location.pathname)}catch(err){}
  render();
  const F=document.querySelector('.filters'),cn=document.getElementById('count');
  const top=Math.max(0,cn.getBoundingClientRect().top+scrollY-F.offsetHeight-4);
