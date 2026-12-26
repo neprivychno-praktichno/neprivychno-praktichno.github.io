@@ -254,14 +254,12 @@ function diy(g,k){return `<article class="card mk">
   <h3>${esc(g.n)}</h3><p class="d">${esc(g.d)}</p>
   <div class="lbl2">как</div><ol class="steps">${g.steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>
   <div class="lbl2">что нужно</div><ul class="need">${g.need.map(([x,c])=>`<li><span>${esc(x)}</span>${c?`<b>${esc(c)}</b>`:''}</li>`).join('')}</ul></div></div></article>`}
-const moreCard=`<a class="card more" href="#ruki"><b>Сделать <em>самой</em>: ${DIY.length} ${pl(DIY.length,'идея','идеи','идей')}</b><span>Шаги и что купить →</span></a>`;
 // «Всё»: идеи вперемешку с мастер-классами (после каждых 6 идей — один мастер-класс)
 function mixed(){const out=[];let j=0;IDEAS.forEach((g,i)=>{out.push(g);if(i%6===5&&j<DIY.length)out.push(DIY[j++])});return out.concat(DIY.slice(j))}
 function render(){
  const src=st.what==='ruki'?DIY:st.what==='idei'?IDEAS:mixed();
  const L=src.filter(g=>(st.who==='all'||g.w.includes(st.who)));
  let h=L.map((g,k)=>g.t==='diy'?diy(g,k):idea(g,k)).join('');
- if(st.what==='idei'&&L.length)h+=moreCard;
  document.getElementById('grid').innerHTML=L.length?h:'<p class="empty">Тут пока пусто, но я пополняю список каждую неделю.</p>';
  const n=L.length;
  document.getElementById('count').textContent=`${n} ${st.what==='ruki'?pl(n,'мастер-класс','мастер-класса','мастер-классов'):pl(n,'идея','идеи','идей')}`;
