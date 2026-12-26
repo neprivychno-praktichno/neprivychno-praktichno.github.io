@@ -83,6 +83,40 @@ h1 em{font-style:normal;color:var(--acc)}
 .btn.fill{background:var(--ink);color:var(--bg)}
 .foot{display:flex;justify-content:space-between;padding:18px 0 28px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);gap:12px;flex-wrap:wrap}
 [hidden]{display:none!important}
+/* страница идеи */
+body.paged .hero,body.paged .filters,body.paged #count,body.paged #grid{display:none}
+.ipage{padding-top:clamp(8px,2vw,24px);padding-bottom:clamp(48px,7vw,88px)}
+.back{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--mute);display:inline-flex;align-items:center;min-height:44px}
+.back:hover{color:var(--ink)}
+.back:focus-visible,.acc summary:focus-visible,.card.link:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.igrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:start;margin-top:clamp(8px,2vw,20px)}
+.iph{aspect-ratio:4/5;overflow:hidden;background:var(--note);position:sticky;top:24px}
+.iph img{width:100%;height:100%;object-fit:cover;display:block}
+.ipage h1{font-size:clamp(36px,5.6vw,64px);margin:14px 0 0}
+.ipage .sub{font-size:17px;line-height:1.4;margin:20px 0 0;max-width:30em}
+.isec{margin-top:clamp(56px,7vw,80px)}
+.ipage h2{font-weight:800;font-size:clamp(18px,2vw,22px);line-height:1.15;text-transform:uppercase;margin:0 0 18px;letter-spacing:0;text-wrap:balance}
+.ipage .need{font-size:15.5px;line-height:1.35}
+.ipage .need li{display:grid;grid-template-columns:22px 1fr;justify-content:start;gap:0;padding:0;margin:0 0 8px;border:0}
+.ipage .need li::before{content:"•";color:var(--mute)}
+.ipage .steps{list-style:none;padding:0;margin:0;counter-reset:s;font-size:15.5px;line-height:1.35}
+.ipage .steps li{counter-increment:s;display:grid;grid-template-columns:36px 1fr;gap:8px;margin:0 0 12px}
+.ipage .steps li::before{content:counter(s,decimal-leading-zero);font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--mute);padding-top:2px}
+.ipage .hint{font-size:14px;color:var(--mute);margin:-6px 0 16px;max-width:30em}
+.acc details{border-top:1px solid var(--line)}
+.acc summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;min-height:60px;font-weight:600;font-size:15.5px}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary small{font-weight:400;color:var(--mute);font-size:13px;margin-left:auto;white-space:nowrap}
+.acc summary::after{content:"+";font-weight:300;font-size:22px;line-height:1;width:18px;text-align:center}
+.acc details[open] summary::after{content:"−"}
+.acc ol{margin:0;padding:0 0 18px 26px;font-size:15px;line-height:1.35}
+.acc ol li{padding:3px 0}
+.acc ol li::marker{color:var(--mute);font-size:13px}
+.card.link{text-decoration:none;color:inherit}
+.card.link:hover h3{text-decoration:underline;text-underline-offset:3px}
+.go{margin-top:14px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+@media(max-width:760px){.ipage{padding-left:20px;padding-right:20px}.igrid{grid-template-columns:1fr;gap:28px}.iph{position:static;aspect-ratio:4/3}}
+
 @media(max-width:760px){.hero{grid-template-columns:1fr;grid-template-areas:"c" "t" "l"}.collage{height:calc(74vw + 16px);max-height:560px}.end{grid-template-columns:1fr}}
 @media(max-width:600px){
  .top{padding:14px 0}
@@ -109,6 +143,8 @@ h1 em{font-style:normal;color:var(--acc)}
  </section>
 
 </div>
+
+<article class="wrap ipage" id="ipage" hidden></article>
 
 <div class="filters"><div class="wrap">
  <div class="row" id="what"><span class="k">Что</span></div>
@@ -138,7 +174,7 @@ const G=[
  {t:'idea',i:'idea-kvest.jpg',n:'Квест по дому',d:'Подарок спрятан, а к нему ведут записки-подсказки. Даже маленький подарок так становится событием.',pl:'бесплатно',c:'free',w:['teen','muzh']},
  {t:'idea',i:'idea-uzhin.jpg',n:'Ужин, как в детстве',d:'Приготовь блюдо, которое тебе когда-то готовили. Свечи, скатерть, без телефонов.',pl:'стоимость продуктов',c:'cheap',w:['mama','muzh']},
  {t:'idea',i:'idea-kino.jpg',n:'Домашний кинотеатр на двоих',d:'Проектор или простыня на стене, попкорн и тот фильм, который он давно хотел пересмотреть именно с тобой.',pl:'почти бесплатно',c:'free',w:['muzh']},
- {t:'idea',i:'idea-52.jpg',n:'52 причины',d:'Банка с записками, почему ты его любишь. По одной на каждую неделю года.',pl:'бесплатно',c:'free',w:['muzh','drug']},
+ {t:'idea',i:'idea-52.jpg',p:'52-prichiny',n:'52 причины',d:'Банка с записками, почему ты его любишь. По одной на каждую неделю года.',pl:'бесплатно',c:'free',w:['muzh','drug']},
  {t:'idea',i:'idea-playlist2.jpg',n:'Плейлист на год',d:'Собери плейлист из песен, которые напоминают о вас, и наклей QR-код на открытку.',pl:'бесплатно',c:'free',w:['teen','drug']},
  {t:'idea',i:'idea-recepty.jpg',n:'Семейная книга рецептов',d:'Собери в одну тетрадь рецепты мамы, бабушки и свои: от руки, с пятнами и пометками на полях. Её будут передавать дальше.',pl:'цена тетради',c:'cheap',w:['mama']},
  {t:'idea',i:'idea-mk.jpg',n:'Мастер-класс вдвоём',d:'Керамика, свечи или венок. Не вещь, а вечер вместе, и потом вещь, которую сделали сами.',pl:'цена разная',c:'var',w:['drug','mama']},
@@ -208,9 +244,9 @@ document.getElementById('w-all').textContent=pl(G.length,'идея','идеи','
 function chips(id,list,key){document.getElementById(id).insertAdjacentHTML('beforeend',list.map(([v,t])=>`<button class="chip" data-k="${key}" data-v="${v}">${t}</button>`).join(''))}
 chips('what',WHAT,'what');chips('who',WHO,'who');
 const pic=g=>g.i?`<div class="ph"><img src="img/${esc(g.i)}" alt="${esc(g.n)}" loading="lazy"></div>`:`<div class="ph note"><span>${esc(g.n)}</span></div>`;
-function idea(g,k){return `<article class="card">
+function idea(g,k){const tag=g.p?'a':'article';return `<${tag} class="card${g.p?' link':''}"${g.p?` href="#${esc(g.p)}"`:''}>
  <div class="meta"><span>( ${pad(k+1)} )</span><span class="tag">идея</span></div>
- ${pic(g)}${g.i?`<h3>${esc(g.n)}</h3>`:''}<p class="d">${esc(g.d)}</p></article>`}
+ ${pic(g)}${g.i?`<h3>${esc(g.n)}</h3>`:''}<p class="d">${esc(g.d)}</p>${g.p?'<span class="go">Как собрать →</span>':''}</${tag}>`}
 function diy(g,k){return `<article class="card mk">
  <div class="meta"><span>( ${pad(k+1)} )</span><span class="tag">своими руками</span></div>
  <div class="wbox">${pic(g)}<div class="wtxt">
@@ -231,16 +267,47 @@ function render(){
  document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',st[c.dataset.k]===c.dataset.v));
  hero();
 }
+// страницы идей: открываются по ссылке #адрес, карточка с полем p ведёт сюда
+const PAGES={'52-prichiny':{n:'52 причины',title:'52 причины',lbl:'своими руками за вечер',i:'idea-52.jpg',
+ sub:'Подарок, который открывают целый год: 52 записки, по одной на каждую неделю. В каждой одна причина, почему человек тебе дорог.',
+ need:['жестяная банка или красивая коробка','52 записки: полоски бумаги, квадратики, сложенные пополам, или распечатанные карточки','ручка или тонкий маркер','бирка и лента'],
+ steps:['Раздели записки на четыре темы по 13: общие воспоминания, его привычки, что он делает для тебя и ваши планы.','На каждой напиши одну причину, почему человек тебе дорог. Если не знаешь, с чего начать, загляни в шпаргалку ниже.','Сверни или сложи записки и убери в банку.','На бирке подпиши: «Открывай по одной каждую неделю».'],
+ cheatT:'Шпаргалка',
+ cheat:[['Общие воспоминания',['Я до сих пор помню, как мы…','Наш самый смешной день был, когда…','Я поняла, что ты мой человек, когда…','Помнишь наше первое…','Лучшая поездка с тобой — это…','Я улыбаюсь каждый раз, когда вспоминаю…','Наш самый уютный вечер был…','Ты удивил меня, когда…','Я никогда не забуду, как ты…','Самое вкусное, что мы ели вместе, — это…','Песня, которая напоминает мне о нас, — …','Мне было с тобой не страшно, когда…','Мой любимый наш снимок — тот, где…']],
+  ['Его привычки',['Я люблю, как ты по утрам…','Меня смешит, когда ты…','Обожаю, как ты говоришь…','Мне нравится, что ты всегда…','Твоя смешная привычка …, и я её люблю','Я узнаю тебя издалека по тому, как ты…','Мне нравится, как ты смеёшься, когда…','Твоё «…» — моё любимое слово','Люблю смотреть, как ты…','Мне нравится, что ты никогда не…','Как ты заботишься о…, — это так трогательно','Твоя суперспособность — …','Даже когда ты ворчишь из-за…, ты милый']],
+  ['Что он делает для тебя',['Спасибо, что ты каждый раз…','Мне становится спокойнее, когда ты…','Я чувствую заботу, когда ты…','Ты поддержал меня, когда…','Я ценю, что ты не забываешь…','Ты делаешь мой день лучше, когда…','Спасибо, что ты рядом, когда…','Мне приятно, что ты помнишь…','Ты научил меня…','С тобой я перестала бояться…','Ты всегда находишь время, чтобы…','Мне нравится, как ты встречаешь меня…','Ты веришь в меня, даже когда…']],
+  ['Ваши планы',['Я хочу, чтобы этим летом мы…','Однажды мы обязательно поедем…','Давай в этом году научимся…','Хочу встретить с тобой рассвет…','Когда-нибудь у нас будет…','Хочу, чтобы мы чаще…','Наше следующее маленькое приключение — …','Через десять лет я вижу нас…','Давай заведём традицию…','Хочу ещё раз с тобой…','Мечтаю, чтобы мы вместе…','В следующий наш выходной давай…','Я хочу состариться с тобой и…']]]}};
+function page(pg){return `<a class="back" href="./" id="back">← Все идеи</a>
+ <div class="igrid">
+  <div class="iph"><img src="img/${esc(pg.i)}" alt="${esc(pg.title)}"></div>
+  <div>
+   <div class="lbl"><span>( идея )</span><span>( ${esc(pg.lbl)} )</span></div>
+   <h1>${esc(pg.n)}</h1>
+   <p class="sub">${esc(pg.sub)}</p>
+   <section class="isec"><h2>Что нужно</h2><ul class="need">${pg.need.map(x=>`<li><span>${esc(x)}</span></li>`).join('')}</ul></section>
+   <section class="isec"><h2>Как собрать</h2><ol class="steps">${pg.steps.map(x=>`<li><span>${esc(x)}</span></li>`).join('')}</ol></section>
+   <section class="isec"><h2>${esc(pg.cheatT)}</h2><p class="hint">Чтобы не сидеть над пустым листом. Нажми на тему, чтобы открыть фразы.</p>
+   <div class="acc">${pg.cheat.map(([t,L])=>`<details><summary>${esc(t)}<small>${L.length} фраз</small></summary><ol>${L.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></details>`).join('')}</div></section>
+  </div>
+ </div>`}
+const TITLE=document.title;let listY=0,fromList=false;
+function route(){const pg=PAGES[location.hash.slice(1)],P=document.getElementById('ipage');
+ document.body.classList.toggle('paged',!!pg);
+ if(!pg){P.hidden=true;P.innerHTML='';document.title=TITLE;return false}
+ P.innerHTML=page(pg);P.hidden=false;document.title=pg.title+' · Непривычно практично';scrollTo(0,0);
+ document.getElementById('back').addEventListener('click',e=>{if(fromList){e.preventDefault();history.back()}});
+ return true}
+document.getElementById('grid').addEventListener('click',e=>{if(e.target.closest('.card.link')){listY=scrollY;fromList=true}});
 // по умолчанию «Идеи»; ссылка #ruki сразу открывает мастер-классы, #all — всё вместе
-function fromHash(){st.what=location.hash==='#ruki'?'ruki':location.hash==='#all'?'all':'idei';if(location.hash&&location.hash!=='#ruki'&&location.hash!=='#all')try{history.replaceState(null,'',location.pathname)}catch(err){}}
-addEventListener('hashchange',()=>{fromHash();render()});
+function fromHash(){if(PAGES[location.hash.slice(1)])return;st.what=location.hash==='#ruki'?'ruki':location.hash==='#all'?'all':'idei';if(location.hash&&location.hash!=='#ruki'&&location.hash!=='#all')try{history.replaceState(null,'',location.pathname)}catch(err){}}
+addEventListener('hashchange',()=>{if(route())return;fromHash();render();if(fromList){fromList=false;requestAnimationFrame(()=>scrollTo(0,listY))}});
 document.querySelector('.filters').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;st[c.dataset.k]=c.dataset.v;
  if(c.dataset.k==='what')try{history.replaceState(null,'',st.what==='idei'?location.pathname:'#'+st.what)}catch(err){}
  render();
  const F=document.querySelector('.filters'),cn=document.getElementById('count');
  const top=Math.max(0,cn.getBoundingClientRect().top+scrollY-F.offsetHeight-4);
  if(scrollY>top)scrollTo({top,behavior:'smooth'})});
-fromHash();render();
+fromHash();render();route();
 }
 </script>
 </body>
